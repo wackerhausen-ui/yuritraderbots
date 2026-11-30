@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>yuritraderbots</title>
+<style>
+ html,body{height:100%;margin:0;background:#0e1117;color:#e6e6e6;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+ main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}
+ h1{font-size:28px;margin:0 0 6px;font-weight:600;letter-spacing:.2px} p{margin:6px 0;color:#9aa4b2} a{color:#7cc4ff}
+ .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#19b354;margin-right:8px;animation:p 1.2s infinite}
+ @keyframes p{50%{opacity:.25}} .small{font-size:13px;color:#6b7686;margin-top:18px}
+</style></head><body><main>
+ <h1>yuritraderbots</h1>
+ <p id="s"><span class="dot"></span>Opening the live fleet page&hellip;</p>
+ <p id="l"></p>
+ <p class="small">This address never changes. The live page runs on Yuri's own computer; if it does not open, that computer is restarting &mdash; try again in a few minutes.</p>
+</main>
+<script>
+const OWNER="wackerhausen-ui", REPO="yuritraderbots", OK=/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/;
+async function where(){
+  try{const r=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/where.json?ref=main&t="+Date.now(),{headers:{Accept:"application/vnd.github.raw+json"},cache:"no-store"});if(r.ok){return await r.json()}}catch(e){}
+  try{const r=await fetch("where.json?t="+Date.now(),{cache:"no-store"});if(r.ok){return await r.json()}}catch(e){}
+  return null}
+let tries=0;
+async function go(){
+  const w=await where(); tries++;
+  if(w&&typeof w.url==="string"&&OK.test(w.url)){
+    document.getElementById("l").innerHTML='If nothing happens: <a href="'+w.url+'" rel="noreferrer">open the live page</a>';
+    location.replace(w.url+location.search+location.hash); return}
+  document.getElementById("s").textContent="The live page has no address right now - trying again ("+tries+")";
+  setTimeout(go,20000)}
+go();
+</script></body></html>
